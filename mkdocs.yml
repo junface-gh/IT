@@ -1,0 +1,45 @@
+site_name: Jun's IT Notes
+site_description: 개인 IT 업무 자료 정리
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 다크모드로 전환
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 라이트모드로 전환
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+nav:
+  - 홈: index.md
+  - MS365:
+      - 개요: MS365/index.md
+      - Entra ID: MS365/entra-id.md
+      - 조건부 액세스: MS365/conditional-access.md
+      - Outlook: MS365/outlook.md
+  - Session Revoke Plan:
+      - 개요: Session-Revoke-Plan/index.md
+      - Entra ID: Session-Revoke-Plan/EntraID.md
+      - n8n: Session-Revoke-Plan/n8n.md
+  - Sophos:
+      - 개요: Sophos/index.md
