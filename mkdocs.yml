@@ -42,4 +42,6 @@ nav:
       - Entra ID: Session-Revoke-Plan/EntraID.md
       - n8n: Session-Revoke-Plan/n8n.md
   - Sophos:
-      - 개요: Sophos/index.md
+      - Overview: Sophos/index.md
+      - 5G Backup WAN: Sophos/5g-backup-wan.md
+      - Sophos Connect: Sophos/sophos-connect.md
