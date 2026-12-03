@@ -1,0 +1,1904 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="개인 IT 업무 자료 정리">
+      
+      
+      
+      
+        <link rel="prev" href="../EntraID/">
+      
+      
+        <link rel="next" href="../../Sophos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>n8n - Jun's IT Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n8n-configuration" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-header__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jun's IT Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              n8n
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-nav__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Jun's IT Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../MS365/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS365
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS365
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/entra-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/conditional-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/outlook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outlook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Revoke Plan
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Session Revoke Plan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EntraID/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-workflow-c-monitored-group-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Workflow C: Monitored Group Sync
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-workflow-b-sign-in-log-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Workflow B: Sign-in Log Collection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-workflow-a-sign-in-alert-session-revoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Workflow A: Sign-in Alert &amp; Session Revoke
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Workflow A: Sign-in Alert &amp; Session Revoke">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-token-request-shared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Token Request (Shared)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-decision-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Decision Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-compliant-device-exception-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Compliant Device Exception Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Alerts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-response-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Response Chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-removing-the-block-and-recovering-the-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Removing the Block and Recovering the Account
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-monitoring-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Monitoring Mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-workflow-d-sign-in-record-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Workflow D: Sign-in Record Cleanup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-problems-solved-during-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Problems Solved During the Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-operating-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Operating Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Sophos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sophos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sophos/5g-backup-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G Backup WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sophos/sophos-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Workflows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-workflow-c-monitored-group-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Workflow C: Monitored Group Sync
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-workflow-b-sign-in-log-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Workflow B: Sign-in Log Collection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-workflow-a-sign-in-alert-session-revoke" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Workflow A: Sign-in Alert &amp; Session Revoke
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Workflow A: Sign-in Alert &amp; Session Revoke">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-token-request-shared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Token Request (Shared)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-decision-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Decision Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-compliant-device-exception-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Compliant Device Exception Rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-alerts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Alerts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-response-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Response Chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-removing-the-block-and-recovering-the-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Removing the Block and Recovering the Account
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-monitoring-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Monitoring Mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-workflow-d-sign-in-record-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Workflow D: Sign-in Record Cleanup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-problems-solved-during-the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Problems Solved During the Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-operating-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Operating Principles
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n8n-configuration">n8n Configuration<a class="headerlink" href="#n8n-configuration" title="Permanent link">&para;</a></h1>
+<p><strong>n8n</strong> analyzes Entra ID sign-in logs on a schedule, alerts on suspicious sign-ins, and runs a <strong>response chain from session revoke to password reset</strong>. The goal was to automate detection and response in an Entra ID P1 environment, without Entra ID P2 (Identity Protection).</p>
+<hr />
+<h2 id="1-architecture">1. Architecture<a class="headerlink" href="#1-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="11-components">1.1 Components<a class="headerlink" href="#11-components" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n8n</td>
+<td>Self-hosted</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MariaDB on a cloud VM. Stores sign-in history, monitored users and excluded IPs</td>
+</tr>
+<tr>
+<td>Microsoft Graph</td>
+<td>Called through an app registration dedicated to security automation (<a href="../EntraID/#2-app-registration-for-automation">Entra ID</a>)</td>
+</tr>
+<tr>
+<td>Email alerts</td>
+<td>Microsoft 365 SMTP (<code>smtp.office365.com</code>, 587, STARTTLS)</td>
+</tr>
+<tr>
+<td>Teams alerts</td>
+<td>Webhook based on Teams <strong>Workflows</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Azure Automation was also considered, but n8n was chosen because it was already running, adds no cost, and makes it easy to build and test node by node.</p>
+<h3 id="12-workflows">1.2 Workflows<a class="headerlink" href="#12-workflows" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Runs</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Sign-in Alert &amp; Session Revoke</td>
+<td>Webhook</td>
+<td>Decides on suspicious sign-ins, sends alerts, runs the response chain (main)</td>
+</tr>
+<tr>
+<td>B. Entra Sign-in Log</td>
+<td>Every 5 minutes</td>
+<td>Reads sign-in logs through the Graph API and passes them to A</td>
+</tr>
+<tr>
+<td>C. Entra ID Group Sync</td>
+<td>Daily</td>
+<td>Syncs the monitored group to the database</td>
+</tr>
+<tr>
+<td>D. Login History Cleanup</td>
+<td>Scheduled</td>
+<td>Deletes sign-in records older than 30 days</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code> [B] read sign-in logs every 5 min ──POST──▶ [A] Webhook
+                                               │
+                     ┌─────────────────────────┼──────────────────────┐
+                     ▼                         ▼                      ▼
+              monitored user?            country check           new IP check
+                                               │                      │
+                                               └────── Merge ─────────┘
+                                                         │
+                                       Email + Teams alert (Execute Once)
+                                                         │
+                   Session revoke → Delete MFA → Add to block group → Reset password
+                                                         │
+                                                 Result alert
+
+ [C] daily group sync ──▶ target_users
+ [D] scheduled cleanup ──▶ login_history
+</code></pre></div>
+<hr />
+<h2 id="2-database">2. Database<a class="headerlink" href="#2-database" title="Permanent link">&para;</a></h2>
+<p>A dedicated database with three tables was created for the automation.</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">security_automation</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">security_automation</span><span class="p">;</span>
+
+<span class="c1">-- Sign-in history: the basis for deciding which IPs a user has used before</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">login_history</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">signin_id</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w">   </span><span class="c1">-- Entra sign-in event ID, used to prevent duplicates</span>
+<span class="w">  </span><span class="n">email</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">ip</span><span class="w">          </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">country</span><span class="w">     </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span>
+<span class="w">  </span><span class="n">city</span><span class="w">        </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span>
+<span class="w">  </span><span class="n">created_at</span><span class="w">  </span><span class="n">DATETIME</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_email_created</span><span class="w"> </span><span class="p">(</span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- Monitored users (synced daily from an Entra security group)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">target_users</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">user_id</span><span class="w">      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">email</span><span class="w">        </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">display_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- Fixed company IPs excluded from alerts (VPN, backup lines)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">vpn_whitelist</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">ip</span><span class="w">          </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">  </span><span class="n">description</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<ul>
+<li>A database account dedicated to n8n was created, with rights to this database only.</li>
+<li>The database server firewall (cloud security group) allows <strong>port 3306 only from the n8n server</strong>.</li>
+<li>Before going live, past sign-in records were loaded with a one-time backfill workflow, so normal IPs were not flagged as new from day one.</li>
+</ul>
+<hr />
+<h2 id="3-workflow-c-monitored-group-sync">3. Workflow C: Monitored Group Sync<a class="headerlink" href="#3-workflow-c-monitored-group-sync" title="Permanent link">&para;</a></h2>
+<p>Monitored users are managed through an Entra ID security group and synced to the database daily. Adding or removing a user only takes a group membership change.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Schedule Trigger</td>
+<td>Once a day</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HTTP Request (token)</td>
+<td>See <a href="#51-token-request-shared">5.1</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>HTTP Request (group members)</td>
+<td><code>GET https://graph.microsoft.com/v1.0/groups/{group ID}/members?$select=id,mail,displayName</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>MySQL</td>
+<td>Insert or Update into <code>target_users</code>, matched on <code>user_id</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-workflow-b-sign-in-log-collection">4. Workflow B: Sign-in Log Collection<a class="headerlink" href="#4-workflow-b-sign-in-log-collection" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Schedule Trigger</td>
+<td>Every <strong>5 minutes</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>HTTP Request (token)</td>
+<td>See <a href="#51-token-request-shared">5.1</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>HTTP Request (sign-in logs)</td>
+<td>See the request below. Looks back over the <strong>last 15 minutes</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Code (Extract Login Data)</td>
+<td>Extracts only the needed fields</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HTTP Request</td>
+<td><code>POST</code>s each event to the Workflow A webhook</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sign-in log request</strong></p>
+<div class="highlight"><pre><span></span><code>GET https://graph.microsoft.com/v1.0/auditLogs/signIns
+    ?$filter=createdDateTime ge {{ $now.minus({ minutes: 15 }).toUTC().toISO() }} and status/errorCode eq 0
+    &amp;$select=id,createdDateTime,userId,userPrincipalName,userDisplayName,ipAddress,location,deviceDetail
+</code></pre></div>
+<ul>
+<li><code>status/errorCode eq 0</code> returns <strong>successful sign-ins only</strong>.</li>
+<li><code>deviceDetail</code> is included to get the Intune compliance state as well.</li>
+</ul>
+<p><strong>Code node (Extract Login Data)</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">$input</span><span class="p">.</span><span class="nx">all</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">json</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">results</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">json</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">signinId</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">userId</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">userPrincipalName</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">userDisplayName</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">ip</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">ipAddress</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">country</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">location</span><span class="o">?</span><span class="p">.</span><span class="nx">countryOrRegion</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">city</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">location</span><span class="o">?</span><span class="p">.</span><span class="nx">city</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">isCompliant</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">deviceDetail</span><span class="o">?</span><span class="p">.</span><span class="nx">isCompliant</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">createdAt</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">createdDateTime</span><span class="p">,</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">return</span><span class="w"> </span><span class="nx">results</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Design points</strong></p>
+<ul>
+<li>Sign-in logs can take several minutes to appear, so the query looks back <strong>further (15 minutes) than the run interval (5 minutes)</strong> to avoid missing events.</li>
+<li>Because the same sign-in can be read more than once, records are written with <strong>Insert or Update</strong> on <code>signin_id</code> to prevent duplicates.</li>
+<li>At first an external GeoIP service looked up the country. This was replaced with the <code>location</code> field of the Graph sign-in log, which removed the external call and aligns the criteria with the location Microsoft determined.</li>
+</ul>
+<hr />
+<h2 id="5-workflow-a-sign-in-alert-session-revoke">5. Workflow A: Sign-in Alert &amp; Session Revoke<a class="headerlink" href="#5-workflow-a-sign-in-alert-session-revoke" title="Permanent link">&para;</a></h2>
+<h3 id="51-token-request-shared">5.1 Token Request (Shared)<a class="headerlink" href="#51-token-request-shared" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>https://login.microsoftonline.com/{Tenant ID}/oauth2/v2.0/token</code></td>
+</tr>
+<tr>
+<td>Body Content Type</td>
+<td><code>Form Urlencoded</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td><code>grant_type</code>=<code>client_credentials</code>, <code>client_id</code>, <code>client_secret</code>, <code>scope</code>=<code>https://graph.microsoft.com/.default</code></td>
+</tr>
+</tbody>
+</table>
+<p>Headers on the Graph call nodes that follow:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Authorization</code></td>
+<td><code>Bearer {{ $('Get Token').item.json.access_token }}</code></td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td><code>application/json</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-decision-logic">5.2 Decision Logic<a class="headerlink" href="#52-decision-logic" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Webhook</td>
+<td><code>POST</code>, receives sign-in events from Workflow B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MySQL (DB Table Check)</td>
+<td>Checks whether the user is monitored and whether the IP is excluded</td>
+</tr>
+<tr>
+<td>3</td>
+<td>IF</td>
+<td>Stops if the user is not monitored or the IP is excluded</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Code (Country IP Check)</td>
+<td>Routes to the country path if the country is not on the allowed list</td>
+</tr>
+<tr>
+<td>5</td>
+<td>MySQL (Stored IP List Check)</td>
+<td>Reads the user's IPs from the last 30 days</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Code (New Location Check)</td>
+<td>Decides whether the IP is new (with the compliant exception)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>IF (New Location)</td>
+<td>Goes to the alert path if <code>isNewLocation</code> is true</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MySQL (Insert or Update)</td>
+<td>Writes every event to <code>login_history</code>, whether or not it alerted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DB Table Check query</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">target_users</span><span class="w">  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'{{ $json.body.email }}'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">isMember</span><span class="p">,</span>
+<span class="w">  </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vpn_whitelist</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">ip</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s1">'{{ $json.body.ip }}'</span><span class="p">)</span><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="n">isWhitelisted</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Stored IP List Check query</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">ip</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_history</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'{{ $('</span><span class="n">Webhook</span><span class="s1">').item.json.body.email }}'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">NOW</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">DAY</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>New Location Check code</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s1">'Webhook'</span><span class="p">).</span><span class="nx">first</span><span class="p">().</span><span class="nx">json</span><span class="p">.</span><span class="nx">body</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">knownIps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s1">'Stored IP List Check'</span><span class="p">).</span><span class="nx">all</span><span class="p">().</span><span class="nx">map</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">json</span><span class="p">.</span><span class="nx">ip</span><span class="p">);</span>
+
+<span class="c1">// Intune compliant devices are excluded from the "new IP" decision</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">body</span><span class="p">.</span><span class="nx">isCompliant</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">json</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">isNewLocation</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="k">return</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">json</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">isNewLocation</span><span class="o">:</span><span class="w"> </span><span class="o">!</span><span class="nx">knownIps</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">body</span><span class="p">.</span><span class="nx">ip</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}];</span>
+</code></pre></div>
+<h3 id="53-compliant-device-exception-rules">5.3 Compliant Device Exception Rules<a class="headerlink" href="#53-compliant-device-exception-rules" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sign-in condition</th>
+<th>Alert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compliant device + new IP inside an allowed country</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Compliant device + outside the allowed countries</td>
+<td><strong>Sent</strong></td>
+</tr>
+<tr>
+<td>Non-compliant device + new IP</td>
+<td><strong>Sent</strong></td>
+</tr>
+<tr>
+<td>Non-compliant device + outside the allowed countries</td>
+<td><strong>Sent</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The country check always applies, regardless of device state. Only the new IP check makes an exception for compliant devices. This reduces alerts for normal use, such as signing in from a company-managed device while travelling or on a new network, without missing sign-ins from abroad.</p>
+<h3 id="54-alerts">5.4 Alerts<a class="headerlink" href="#54-alerts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Merge</td>
+<td>Combines the results of the country path and the new IP path</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Send Email (SMTP)</td>
+<td>Sends to the IT alert mailbox. <strong>Execute Once</strong> on</td>
+</tr>
+<tr>
+<td>3</td>
+<td>HTTP Request (Teams Alert)</td>
+<td>Sends an Adaptive Card to the Teams Workflows webhook. <strong>Execute Once</strong> on</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Email subject</strong></p>
+<div class="highlight"><pre><span></span><code>[Sign-in Alert] {{ $('Webhook').item.json.body.email }} - {{ $('Webhook').item.json.body.country }} / {{ $('Webhook').item.json.body.city }}
+</code></pre></div>
+<p><strong>Teams Adaptive Card body</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"message"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"attachments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"contentType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"application/vnd.microsoft.card.adaptive"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"$schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://adaptivecards.io/schemas/adaptive-card.json"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AdaptiveCard"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.4"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TextBlock"</span><span class="p">,</span><span class="w"> </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sign-in Alert"</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bolder"</span><span class="p">,</span><span class="w"> </span><span class="nt">"size"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Medium"</span><span class="p">,</span><span class="w"> </span><span class="nt">"color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Attention"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">          </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FactSet"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"facts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"User"</span><span class="p">,</span><span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ $('Webhook').item.json.body.email }}"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"IP"</span><span class="p">,</span><span class="w">        </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ $('Webhook').item.json.body.ip }}"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Location"</span><span class="p">,</span><span class="w">  </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ $('Webhook').item.json.body.country }} / {{ $('Webhook').item.json.body.city }}"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">              </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compliant"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ $('Webhook').item.json.body.isCompliant }}"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Creating the Teams webhook</strong></p>
+<p>The old Teams Office 365 Connector (Incoming Webhook) was retired and started returning <code>403 Forbidden</code>, so it was replaced with a Workflows-based webhook.</p>
+<ol>
+<li>In the alert channel, open <strong>… &gt; Workflows</strong></li>
+<li>Choose the template <strong>Send webhook alerts to a channel</strong></li>
+<li>Select the team and channel, create it, and put the issued webhook URL in the Teams Alert node</li>
+<li>Send a test call and check the response code and the channel message</li>
+</ol>
+<h3 id="55-response-chain">5.5 Response Chain<a class="headerlink" href="#55-response-chain" title="Permanent link">&para;</a></h3>
+<p>When a sign-in is judged suspicious, the steps below run in order. <strong>Execute Once</strong> is on for every node except <code>Delete MFA Methods</code>, which deletes MFA methods one item at a time.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Session Revoke</td>
+<td><code>POST /v1.0/users/{email}/revokeSignInSessions</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Get MFA Methods</td>
+<td><code>GET /v1.0/users/{email}/authentication/methods</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>MFA Method Filter (Code)</td>
+<td>Builds the list to delete and extracts the registered phone number</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Delete MFA Methods</td>
+<td><code>DELETE</code> by method type</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Add to Block Group</td>
+<td><code>POST /v1.0/groups/{block group ID}/members/$ref</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generate Password (Code)</td>
+<td>Generates a random temporary password</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Password Reset</td>
+<td><code>PATCH /v1.0/users/{email}</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Result Alert</td>
+<td>Sends the result to IT by email and Teams</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MFA Method Filter code</strong></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// @odata.type → delete API path</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">pathByType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.phoneAuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'phoneMethods'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.microsoftAuthenticatorAuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'microsoftAuthenticatorMethods'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.windowsHelloForBusinessAuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'windowsHelloForBusinessMethods'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.fido2AuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'fido2Methods'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.softwareOathAuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'softwareOathMethods'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'#microsoft.graph.emailAuthenticationMethod'</span><span class="o">:</span><span class="w"> </span><span class="s1">'emailMethods'</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s1">'Webhook'</span><span class="p">).</span><span class="nx">first</span><span class="p">().</span><span class="nx">json</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">email</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">methods</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$input</span><span class="p">.</span><span class="nx">first</span><span class="p">().</span><span class="nx">json</span><span class="p">.</span><span class="nx">value</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[];</span>
+
+<span class="c1">// Record the registered phone numbers before deletion and include them in the IT alert (for identity checks)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">phones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">methods</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">m</span><span class="p">[</span><span class="s1">'@odata.type'</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'#microsoft.graph.phoneAuthenticationMethod'</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">phoneNumber</span><span class="p">);</span>
+
+<span class="c1">// The password method (passwordMethods) is not deleted</span>
+<span class="k">return</span><span class="w"> </span><span class="nx">methods</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">pathByType</span><span class="p">[</span><span class="nx">m</span><span class="p">[</span><span class="s1">'@odata.type'</span><span class="p">]])</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">    </span><span class="nx">json</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">email</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">phones</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">deleteUrl</span><span class="o">:</span><span class="w"> </span><span class="sb">`https://graph.microsoft.com/v1.0/users/</span><span class="si">${</span><span class="nx">email</span><span class="si">}</span><span class="sb">/authentication/</span><span class="si">${</span><span class="nx">pathByType</span><span class="p">[</span><span class="nx">m</span><span class="p">[</span><span class="s1">'@odata.type'</span><span class="p">]]</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">m</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">}));</span>
+</code></pre></div>
+<p>The <code>Delete MFA Methods</code> node runs <code>DELETE {{ $json.deleteUrl }}</code> for each item. According to the Microsoft documentation, a phone number that is the user's <strong>default MFA method</strong> may not be deletable through the API. So this node is set to continue to the next step on errors (<strong>On Error: Continue</strong>), and IT checks any remaining methods.</p>
+<p><strong>Add to Block Group body</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"@odata.id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://graph.microsoft.com/v1.0/directoryObjects/{{ $('Webhook').item.json.body.userId }}"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Generate Password code</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">crypto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s1">'crypto'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">sets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'ABCDEFGHJKLMNPQRSTUVWXYZ'</span><span class="p">,</span><span class="w"> </span><span class="s1">'abcdefghijkmnpqrstuvwxyz'</span><span class="p">,</span><span class="w"> </span><span class="s1">'23456789'</span><span class="p">,</span><span class="w"> </span><span class="s1">'!@#$%^&amp;*'</span><span class="p">];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sets</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">pick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">[</span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomInt</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">length</span><span class="p">)];</span>
+
+<span class="c1">// 16 characters, with at least one character of each type</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">chars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sets</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">pick</span><span class="p">);</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">chars</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">16</span><span class="p">)</span><span class="w"> </span><span class="nx">chars</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">pick</span><span class="p">(</span><span class="nx">all</span><span class="p">));</span>
+
+<span class="c1">// Fisher-Yates shuffle</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">chars</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomInt</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="p">[</span><span class="nx">chars</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span><span class="w"> </span><span class="nx">chars</span><span class="p">[</span><span class="nx">j</span><span class="p">]]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">chars</span><span class="p">[</span><span class="nx">j</span><span class="p">],</span><span class="w"> </span><span class="nx">chars</span><span class="p">[</span><span class="nx">i</span><span class="p">]];</span>
+<span class="p">}</span>
+
+<span class="k">return</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">json</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tempPassword</span><span class="o">:</span><span class="w"> </span><span class="nx">chars</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}];</span>
+</code></pre></div>
+<p>The n8n environment variable <code>NODE_FUNCTION_ALLOW_BUILTIN=crypto</code> is set so the Code node can use the <code>crypto</code> module.</p>
+<p><strong>Password Reset body</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"passwordProfile"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{{ $json.tempPassword }}"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"forceChangePasswordNextSignIn"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="56-removing-the-block-and-recovering-the-account">5.6 Removing the Block and Recovering the Account<a class="headerlink" href="#56-removing-the-block-and-recovering-the-account" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Removal from the block group is done manually by IT</strong> after verifying the user's identity.</li>
+<li>IT delivers the temporary password through a verified channel. The user changes the password at first sign-in and re-registers MFA.</li>
+<li>Using a TAP (Temporary Access Pass) for MFA re-registration was also considered. However, self-service password reset (SSPR) is not used and the VPN also signs in through Entra ID SSO, so users have no way to recover on their own. The decision was for <strong>IT to deliver the password directly</strong>.</li>
+</ul>
+<hr />
+<h2 id="6-monitoring-mode">6. Monitoring Mode<a class="headerlink" href="#6-monitoring-mode" title="Permanent link">&para;</a></h2>
+<p>New detection logic is not used for blocking right away. It is validated in <strong>monitoring mode</strong> first.</p>
+<ol>
+<li>Duplicate the alert nodes and prefix their names with <code>[Monitoring]</code></li>
+<li>Connect the Merge node output directly to the <code>[Monitoring]</code> alert nodes and disconnect the response chain</li>
+<li>Alerts are actually sent, but revoke, MFA deletion and password reset do not run</li>
+<li>IT reviews each alert and acts through the <a href="../EntraID/#1-manual-session-revoke-procedure">manual procedure</a> when needed</li>
+<li>Once false positives are low enough, reconnect to the response chain to turn on automatic blocking</li>
+</ol>
+<hr />
+<h2 id="7-workflow-d-sign-in-record-cleanup">7. Workflow D: Sign-in Record Cleanup<a class="headerlink" href="#7-workflow-d-sign-in-record-cleanup" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Schedule Trigger</td>
+<td>Runs on a schedule (early morning)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>MySQL (Execute a SQL query)</td>
+<td>Query below</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">login_history</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NOW</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="k">DAY</span><span class="p">;</span>
+</code></pre></div>
+<p>The retention period matches the new IP lookback period (30 days). If it were shorter, normal IPs would be flagged as new.</p>
+<hr />
+<h2 id="8-problems-solved-during-the-build">8. Problems Solved During the Build<a class="headerlink" href="#8-problems-solved-during-the-build" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alert emails sent twice</td>
+<td>The Merge node combined two paths into two items, and the next node ran once per item</td>
+<td><strong>Execute Once</strong> on the alert and response nodes</td>
+</tr>
+<tr>
+<td>Workflow ran several times</td>
+<td>Same cause; the response chain repeated</td>
+<td><strong>Execute Once</strong> on all response chain nodes</td>
+</tr>
+<tr>
+<td>Database <code>Duplicate entry</code> error</td>
+<td>Two paths inserted the same <code>signin_id</code> at the same time</td>
+<td><strong>Insert or Update</strong>, matched on <code>signin_id</code></td>
+</tr>
+<tr>
+<td>Repeated alerts from one session</td>
+<td>Entra writes several sign-in records for one sign-in, but the alert path did not write a record</td>
+<td>Connected the alert path to the <code>login_history</code> write node as well</td>
+</tr>
+<tr>
+<td>Session revoke called without a token</td>
+<td>The header name was not <code>Authorization</code>, and the token node name reference did not match</td>
+<td>Fixed the header name and aligned the node name references</td>
+</tr>
+<tr>
+<td>Email subject sent as a raw expression</td>
+<td>Three braces were typed, as in <code>{{{</code></td>
+<td>Fixed to two braces, <code>{{ }}</code></td>
+</tr>
+<tr>
+<td>Teams alert <code>403 Forbidden</code></td>
+<td>Office 365 Connector retired</td>
+<td>Replaced with a Teams Workflows webhook</td>
+</tr>
+<tr>
+<td>Node errors after removing the external GeoIP lookup</td>
+<td>Other nodes still referenced the deleted node</td>
+<td>Updated all references to <code>$('Webhook').item.json.body.country/city</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-operating-principles">9. Operating Principles<a class="headerlink" href="#9-operating-principles" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Build one node at a time and verify each step.</strong> Test with a real test account and webhook mock data, running the whole workflow with <strong>Execute workflow</strong>.</li>
+<li><strong>Validate new logic in monitoring mode first</strong>, then apply it to actual blocking.</li>
+<li><strong>Write every sign-in event to <code>login_history</code></strong>, whether or not it triggered an alert.</li>
+<li>Use <strong>Insert or Update on a unique field</strong> by default, to handle concurrent runs.</li>
+<li>Turn on <strong>Execute Once</strong> by default for nodes after a Merge.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

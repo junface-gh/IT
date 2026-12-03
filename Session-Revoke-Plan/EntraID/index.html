@@ -1,0 +1,1388 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="개인 IT 업무 자료 정리">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../n8n/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Entra ID - Jun's IT Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#entra-id-configuration" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-header__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jun's IT Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Entra ID
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-nav__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Jun's IT Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../MS365/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS365
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS365
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/entra-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/conditional-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/outlook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outlook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Revoke Plan
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Session Revoke Plan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-manual-session-revoke-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Manual Session Revoke Procedure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-app-registration-for-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. App Registration for Automation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. App Registration for Automation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-create-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Create the app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-api-permissions-application-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 API permissions (Application permissions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-client-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Client secret
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-conditional-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conditional Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conditional Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-named-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Named locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-location-based-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Location-based policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-compliant-device-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Compliant device policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-sign-in-block-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Sign-in block policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-continuous-access-evaluation-cae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Continuous Access Evaluation (CAE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-token-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Token Protection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Sophos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sophos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sophos/5g-backup-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G Backup WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Sophos/sophos-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-manual-session-revoke-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Manual Session Revoke Procedure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-app-registration-for-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. App Registration for Automation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. App Registration for Automation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-create-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Create the app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-api-permissions-application-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 API permissions (Application permissions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-client-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Client secret
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-conditional-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Conditional Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Conditional Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-named-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Named locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-location-based-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Location-based policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-compliant-device-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Compliant device policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-sign-in-block-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Sign-in block policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-continuous-access-evaluation-cae" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Continuous Access Evaluation (CAE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-token-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Token Protection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="entra-id-configuration">Entra ID Configuration<a class="headerlink" href="#entra-id-configuration" title="Permanent link">&para;</a></h1>
+<p>This page describes what was configured in <strong>Microsoft Entra ID</strong> to respond to session hijacking. It consists of <strong>Conditional Access</strong> to block at sign-in, <strong>CAE</strong> to apply session invalidation quickly, <strong>Token Protection</strong> to prevent token replay, and an <strong>app registration</strong> that lets the automation call the Graph API.</p>
+<p>Menu paths follow the Microsoft Entra admin center (entra.microsoft.com).</p>
+<hr />
+<h2 id="1-manual-session-revoke-procedure">1. Manual Session Revoke Procedure<a class="headerlink" href="#1-manual-session-revoke-procedure" title="Permanent link">&para;</a></h2>
+<p>Separately from the automation, a standard procedure was defined first so IT staff can act right away. The automated response chain follows the same order.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Menu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Revoke sessions</strong></td>
+<td>Entra ID &gt; Users &gt; All users &gt; select the user &gt; <strong>Revoke sessions</strong> at the top of the overview</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Delete MFA methods</strong></td>
+<td>Same user &gt; <strong>Authentication methods</strong> &gt; delete phone, Microsoft Authenticator, Windows Hello for Business, FIDO2 and others</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Block sign-in</strong></td>
+<td>Add the user to the sign-in block security group (the target of a Conditional Access block policy)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Reset password</strong></td>
+<td>Same user &gt; <strong>Reset password</strong> (require a change at next sign-in)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Follow-up checks</strong></td>
+<td>Review inbox rules, app consents and recent sign-ins</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Remove the block</strong></td>
+<td>After verifying identity, remove the user from the block group; the user changes the password and re-registers MFA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why this order</strong></p>
+<ul>
+<li>With a revoke alone, the attacker can sign in again with the stolen password and <strong>the MFA method they added</strong>.</li>
+<li>With a password change alone, sessions that were already issued stay valid.</li>
+<li>So the four actions are bundled as one set.</li>
+<li>Token invalidation can take a few minutes after a revoke, so the sign-in block covers that gap.</li>
+</ul>
+<hr />
+<h2 id="2-app-registration-for-automation">2. App Registration for Automation<a class="headerlink" href="#2-app-registration-for-automation" title="Permanent link">&para;</a></h2>
+<p>A dedicated app was registered so n8n can read sign-in logs and run response actions through the Microsoft Graph API.</p>
+<h3 id="21-create-the-app">2.1 Create the app<a class="headerlink" href="#21-create-the-app" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Entra ID &gt; App registrations &gt; New registration</strong></li>
+<li>Name: a name dedicated to security automation</li>
+<li>Supported account types: <strong>Accounts in this organizational directory only</strong></li>
+<li>Redirect URI: left empty (Client Credentials flow, where the app acts with its own permissions and no user sign-in)</li>
+<li>After registration, store the <strong>Application (client) ID</strong> and <strong>Directory (tenant) ID</strong> in the n8n credential</li>
+</ol>
+<h3 id="22-api-permissions-application-permissions">2.2 API permissions (Application permissions)<a class="headerlink" href="#22-api-permissions-application-permissions" title="Permanent link">&para;</a></h3>
+<p>Only the required permissions were added under <strong>API permissions &gt; Add a permission &gt; Microsoft Graph &gt; Application permissions</strong>, followed by <strong>Grant admin consent</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Permission</th>
+<th>API used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read sign-in logs</td>
+<td><code>AuditLog.Read.All</code></td>
+<td><code>GET /auditLogs/signIns</code></td>
+</tr>
+<tr>
+<td>Read the monitored group</td>
+<td><code>GroupMember.Read.All</code></td>
+<td><code>GET /groups/{id}/members</code></td>
+</tr>
+<tr>
+<td>Revoke sessions</td>
+<td><code>User.RevokeSessions.All</code></td>
+<td><code>POST /users/{id}/revokeSignInSessions</code></td>
+</tr>
+<tr>
+<td>Read and delete MFA methods</td>
+<td><code>UserAuthenticationMethod.ReadWrite.All</code></td>
+<td><code>GET/DELETE /users/{id}/authentication/...</code></td>
+</tr>
+<tr>
+<td>Add to the sign-in block group</td>
+<td><code>GroupMember.ReadWrite.All</code></td>
+<td><code>POST /groups/{id}/members/$ref</code></td>
+</tr>
+<tr>
+<td>Reset password</td>
+<td><code>User-PasswordProfile.ReadWrite.All</code></td>
+<td><code>PATCH /users/{id}</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>For each function, the <strong>least privileged</strong> permission was chosen. Broad permissions such as <code>Directory.ReadWrite.All</code> are not used.</li>
+<li>The Microsoft Graph documentation states that an app-only password reset needs, in addition to the permission, an <strong>Entra role of at least User Administrator</strong>. That role is assigned to the app's service principal.</li>
+<li>The sign-in log API works in tenants with an Entra ID P1 or higher license.</li>
+</ul>
+<h3 id="23-client-secret">2.3 Client secret<a class="headerlink" href="#23-client-secret" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Certificates &amp; secrets &gt; Client secrets &gt; New client secret</strong></li>
+<li>Set an expiry period and store the <strong>Value</strong> only in the n8n credential, right after it is created</li>
+<li>Put the expiry date on the calendar and rotate the secret before it expires</li>
+</ol>
+<hr />
+<h2 id="3-conditional-access">3. Conditional Access<a class="headerlink" href="#3-conditional-access" title="Permanent link">&para;</a></h2>
+<p>The first line of defense against session hijacking is <strong>blocking at sign-in</strong>. Policies were configured based on location and device state.</p>
+<p><strong>Policy rules</strong></p>
+<ul>
+<li>Deploy every new policy as <strong>Report-only</strong> first, check the impact on the <em>Conditional Access</em> tab of the sign-in logs, then switch it <strong>On</strong></li>
+<li><strong>Exclude</strong> emergency access (break-glass) admin accounts from every policy</li>
+<li>Name policies as <code>CA-{action}-{condition}</code> so the purpose is clear</li>
+</ul>
+<h3 id="31-named-locations">3.1 Named locations<a class="headerlink" href="#31-named-locations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Entra ID &gt; Conditional Access &gt; Named locations &gt; Countries location</strong></li>
+<li>Select only the countries where sign-in is needed for business and register them as the allowed countries location</li>
+<li>For policies that need fixed company IPs, register a separate <strong>IP ranges location</strong></li>
+</ol>
+<h3 id="32-location-based-policy">3.2 Location-based policy<a class="headerlink" href="#32-location-based-policy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td>Include: All users / Exclude: break-glass accounts</td>
+</tr>
+<tr>
+<td>Target resources</td>
+<td>All resources</td>
+</tr>
+<tr>
+<td>Conditions &gt; Locations</td>
+<td>Include: Any network or location / Exclude: allowed countries location</td>
+</tr>
+<tr>
+<td>Grant</td>
+<td><strong>Block access</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-compliant-device-policy">3.3 Compliant device policy<a class="headerlink" href="#33-compliant-device-policy" title="Permanent link">&para;</a></h3>
+<p>Access to business apps is allowed only from devices enrolled in Intune that meet compliance requirements.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td>Target user group / Exclude: break-glass accounts</td>
+</tr>
+<tr>
+<td>Target resources</td>
+<td>Office 365</td>
+</tr>
+<tr>
+<td>Grant</td>
+<td><strong>Require device to be marked as compliant</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Compliant devices are managed by the company, so they are highly trusted. The n8n detection is aligned with this: <strong>a compliant device on a new IP</strong> does not trigger an alert, while a sign-in <strong>outside the allowed countries</strong> triggers an alert regardless of device state. (See <a href="../n8n/#53-compliant-device-exception-rules">n8n</a>.)</p>
+<h3 id="34-sign-in-block-policy">3.4 Sign-in block policy<a class="headerlink" href="#34-sign-in-block-policy" title="Permanent link">&para;</a></h3>
+<p>A <strong>sign-in block security group</strong> was created for the automated response chain to add users to, together with a block policy that targets this group.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td>Include: sign-in block security group</td>
+</tr>
+<tr>
+<td>Target resources</td>
+<td>All resources</td>
+</tr>
+<tr>
+<td>Grant</td>
+<td><strong>Block access</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Blocking through a group instead of disabling the account means IT can <strong>restore access just by removing the user from the group</strong>, and the block history remains visible in the group membership.</p>
+<hr />
+<h2 id="4-continuous-access-evaluation-cae">4. Continuous Access Evaluation (CAE)<a class="headerlink" href="#4-continuous-access-evaluation-cae" title="Permanent link">&para;</a></h2>
+<ul>
+<li>CAE applies events such as a session revoke, account disablement or password change to supported services like Exchange Online, SharePoint Online and Teams <strong>in near real time</strong>.</li>
+<li>Without CAE, access can remain after a revoke until the already-issued access token expires (usually one hour).</li>
+<li>Its behavior is managed under <strong>Session &gt; Customize continuous access evaluation</strong> in Conditional Access.</li>
+</ul>
+<h2 id="5-token-protection">5. Token Protection<a class="headerlink" href="#5-token-protection" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Token Protection is a Conditional Access session control that <strong>binds sign-in tokens to the device they were issued to</strong>, so a stolen token cannot be used on another device.</li>
+<li>According to the Microsoft documentation, it is generally available for <strong>native apps</strong> (Outlook, Teams, OneDrive and others) on Windows, macOS and iOS/iPadOS. Browsers are not covered, apart from some preview scenarios.</li>
+<li>So the roles are split: <strong>Token Protection covers native apps</strong>, and <strong>location and device policies plus n8n detection cover browser sessions</strong>.</li>
+</ul>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/user-revokesigninsessions?view=graph-rest-1.0">user: revokeSignInSessions (Microsoft Graph)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/signin-list?view=graph-rest-1.0">List signIns (Microsoft Graph)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/user-update?view=graph-rest-1.0">Update user - passwordProfile (Microsoft Graph)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/group-post-members?view=graph-rest-1.0">Add members to a group (Microsoft Graph)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-token-protection">Token protection in Conditional Access</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

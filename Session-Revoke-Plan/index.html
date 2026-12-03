@@ -1,0 +1,1129 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="개인 IT 업무 자료 정리">
+      
+      
+      
+      
+        <link rel="prev" href="../MS365/outlook/">
+      
+      
+        <link rel="next" href="EntraID/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Overview - Jun's IT Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#session-revoke-plan" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Jun&#39;s IT Notes" class="md-header__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jun's IT Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Jun&#39;s IT Notes" class="md-nav__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Jun's IT Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../MS365/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS365
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS365
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MS365/entra-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MS365/conditional-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MS365/outlook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outlook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Revoke Plan
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Session Revoke Plan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="EntraID/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../Sophos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sophos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sophos/5g-backup-wan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G Backup WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sophos/sophos-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-is-session-hijacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What Is Session Hijacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-real-world-threat-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Real-World Threat Cases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Real-World Threat Cases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#case-1-aitm-phishing-against-more-than-10000-organizations-reported-by-microsoft-2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1. AiTM phishing against more than 10,000 organizations (reported by Microsoft, 2022)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#case-2-multi-stage-aitm-and-bec-through-a-trusted-vendor-reported-by-microsoft-2023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 2. Multi-stage AiTM and BEC through a trusted vendor (reported by Microsoft, 2023)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-criteria-taken-from-these-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design criteria taken from these cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-response-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The Response System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The Response System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-defense-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Defense layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-overall-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Overall flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-current-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Current status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-build-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Build order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="session-revoke-plan">Session Revoke Plan<a class="headerlink" href="#session-revoke-plan" title="Permanent link">&para;</a></h1>
+<p>This project builds a <strong>Session Revoke</strong> process for a Microsoft 365 / Entra ID environment. It detects <strong>session hijacking</strong> quickly and cuts off stolen sessions.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Detect sign-ins from unusual locations automatically, alert IT, and respond with a fixed procedure from session revoke to account recovery</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>Microsoft Entra ID (Conditional Access, CAE, Token Protection), Microsoft Graph API, Intune, n8n, MariaDB, Microsoft 365 SMTP, Teams Workflows</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Entra ID policies, an app registration for automation, four n8n workflows, email and Teams alerts, an automated response chain</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-what-is-session-hijacking">1. What Is Session Hijacking<a class="headerlink" href="#1-what-is-session-hijacking" title="Permanent link">&para;</a></h2>
+<p>When a user signs in to Microsoft 365, the browser receives a <strong>session cookie</strong> and apps receive <strong>access tokens and refresh tokens</strong>. After that, the user is not asked for a password or MFA again. Access works through these tokens.</p>
+<p>If an attacker steals the cookie or tokens, they can read the user's mail and files <strong>without knowing the password and without passing MFA</strong>. This is session hijacking.</p>
+<table>
+<thead>
+<tr>
+<th>Common theft methods</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AiTM (Adversary-in-the-Middle) phishing</td>
+<td>A fake site relays the real sign-in page. When the user completes MFA, the attacker captures the issued session cookie</td>
+</tr>
+<tr>
+<td>Infostealer malware</td>
+<td>Steals cookies and tokens stored in the PC's browser</td>
+</tr>
+<tr>
+<td>Abandoned sessions</td>
+<td>Someone else uses a browser session left signed in, for example on a shared PC</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changing the password alone is not enough.</strong> A <strong>session revoke</strong> is needed to invalidate sessions that were already issued. MFA cleanup and a sign-in block must go with it, so the attacker cannot get back in.</p>
+<hr />
+<h2 id="2-real-world-threat-cases">2. Real-World Threat Cases<a class="headerlink" href="#2-real-world-threat-cases" title="Permanent link">&para;</a></h2>
+<h3 id="case-1-aitm-phishing-against-more-than-10000-organizations-reported-by-microsoft-2022">Case 1. AiTM phishing against more than 10,000 organizations (reported by Microsoft, 2022)<a class="headerlink" href="#case-1-aitm-phishing-against-more-than-10000-organizations-reported-by-microsoft-2022" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Microsoft reported an AiTM phishing campaign that, starting in September 2021, attempted to target <strong>more than 10,000 organizations</strong>.</li>
+<li>The attacker placed a proxy server that mimicked the Office 365 sign-in page between the user and the real sign-in page, and <strong>captured both the password and the session cookie</strong>. The user completed MFA normally, but the attacker used the stolen cookie to skip authentication.</li>
+<li><strong>In as little as five minutes</strong> after stealing the session, the attacker opened Outlook on the web and searched for finance-related mail. They created an <strong>inbox rule</strong> that moved incoming mail to the Archive folder and marked it as read. Then they joined ongoing payment threads and attempted <strong>payment fraud (BEC)</strong>.</li>
+</ul>
+<h3 id="case-2-multi-stage-aitm-and-bec-through-a-trusted-vendor-reported-by-microsoft-2023">Case 2. Multi-stage AiTM and BEC through a trusted vendor (reported by Microsoft, 2023)<a class="headerlink" href="#case-2-multi-stage-aitm-and-bec-through-a-trusted-vendor-reported-by-microsoft-2023" title="Permanent link">&para;</a></h3>
+<ul>
+<li>This attack targeted banking and financial services organizations. The phishing email came from the account of a <strong>trusted vendor that had already been compromised</strong>.</li>
+<li>After stealing the session cookie, the attacker <strong>added their own phone number as an MFA method</strong> on the victim's account. They created a rule that archived all incoming mail, then sent <strong>more than 16,000 second-stage phishing emails</strong> to the victim's contacts.</li>
+<li>Microsoft stated that <strong>"password reset is not an effective solution"</strong> when the sign-in session is compromised. It recommended <strong>revoking session cookies</strong> in addition to resetting the password, and <strong>rolling back the MFA changes</strong> the attacker made.</li>
+</ul>
+<h3 id="design-criteria-taken-from-these-cases">Design criteria taken from these cases<a class="headerlink" href="#design-criteria-taken-from-these-cases" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>What the cases show</th>
+<th>How this project responds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The attacker steals a session that already passed MFA</td>
+<td>Add <strong>post-sign-in anomaly detection</strong> on top of sign-in-time blocking (Conditional Access)</td>
+</tr>
+<tr>
+<td>Real damage happens within minutes of the theft</td>
+<td>Check sign-in logs <strong>every 5 minutes</strong> and alert immediately</td>
+</tr>
+<tr>
+<td>The attacker adds their own MFA method</td>
+<td><strong>Delete all registered MFA methods</strong> during response, then re-register</td>
+</tr>
+<tr>
+<td>A password reset alone is not enough</td>
+<td>Run <strong>Revoke → Delete MFA → Block sign-in → Reset password</strong> as one set</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-the-response-system">3. The Response System<a class="headerlink" href="#3-the-response-system" title="Permanent link">&para;</a></h2>
+<h3 id="31-defense-layers">3.1 Defense layers<a class="headerlink" href="#31-defense-layers" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conditional Access (location and device based)</td>
+<td>Blocks access from disallowed locations and unmanaged devices at sign-in</td>
+<td><a href="EntraID/">Entra ID</a></td>
+</tr>
+<tr>
+<td>Continuous Access Evaluation (CAE)</td>
+<td>Applies events such as a session revoke to Exchange, SharePoint and Teams in near real time</td>
+<td><a href="EntraID/">Entra ID</a></td>
+</tr>
+<tr>
+<td>Token Protection</td>
+<td>Binds tokens of supported native apps to the device, so stolen tokens cannot be replayed</td>
+<td><a href="EntraID/">Entra ID</a></td>
+</tr>
+<tr>
+<td>n8n sign-in monitoring</td>
+<td>Analyzes sign-in logs on a schedule, alerts on suspicious sign-ins, and runs the response chain</td>
+<td><a href="n8n/">n8n</a></td>
+</tr>
+</tbody>
+</table>
+<p>The core of this project is <strong>building detection and response automation in an Entra ID P1 environment</strong>, without the risk-based automatic blocking of Entra ID P2 (Identity Protection). The sign-in log API has a delay of several minutes, so n8n is not a first-line block that replaces Conditional Access. It is designed as a <strong>second detection layer that quickly catches what Conditional Access misses</strong>, such as a new IP inside an allowed country.</p>
+<h3 id="32-overall-flow">3.2 Overall flow<a class="headerlink" href="#32-overall-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code> User sign-in
+     │
+     ▼
+ Conditional Access ── location/device conditions not met ──▶ sign-in blocked
+     │ passed
+     ▼
+ Entra sign-in logs ──(polled every 5 min)──▶ n8n sign-in log collection
+                                                  │
+                                                  ▼
+                                   n8n Sign-in Alert &amp; Session Revoke
+                                    ├ Is the user monitored?
+                                    ├ Is the country outside the allowed list?
+                                    └ Is the IP new? (compliant devices excepted)
+                                                  │ suspicious sign-in
+                                                  ▼
+                                        Email + Teams alert
+                                                  │
+                                                  ▼
+          Session revoke → Delete MFA methods → Add to block group → Reset password
+                                                  │
+                                                  ▼
+                          IT verifies identity and removes the block manually
+</code></pre></div>
+<h3 id="33-current-status">3.3 Current status<a class="headerlink" href="#33-current-status" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Location and device based Conditional Access, CAE, Token Protection</td>
+<td>In operation</td>
+</tr>
+<tr>
+<td>Suspicious sign-in detection (outside allowed countries, new IP)</td>
+<td>In operation</td>
+</tr>
+<tr>
+<td>Email and Teams alerts</td>
+<td>In operation</td>
+</tr>
+<tr>
+<td>Intune compliant device exception</td>
+<td>In operation</td>
+</tr>
+<tr>
+<td>Automated response chain (revoke, MFA deletion, sign-in block, password reset)</td>
+<td>Built. Running in <strong>monitoring mode</strong> to validate alerts; IT reviews each alert and responds</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-build-order">3.4 Build order<a class="headerlink" href="#34-build-order" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Configure location and device based Conditional Access in Entra ID → <a href="EntraID/#3-conditional-access">Entra ID</a></li>
+<li>Register an app for automation and grant Graph API permissions → <a href="EntraID/#2-app-registration-for-automation">Entra ID</a></li>
+<li>Set up the sign-in history database → <a href="n8n/#2-database">n8n</a></li>
+<li>Build the workflows for target user sync, sign-in log collection and record cleanup → <a href="n8n/">n8n</a></li>
+<li>Build the main workflow with detection, alerts and the response chain → <a href="n8n/#5-workflow-a-sign-in-alert-session-revoke">n8n</a></li>
+<li>Validate alerts in monitoring mode, then switch to actual blocking</li>
+</ol>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2022/07/12/from-cookie-theft-to-bec-attackers-use-aitm-phishing-sites-as-entry-point-to-further-financial-fraud/">From cookie theft to BEC: Attackers use AiTM phishing sites as entry point to further financial fraud (Microsoft Security Blog, 2022-07-12)</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2023/06/08/detecting-and-mitigating-a-multi-stage-aitm-phishing-and-bec-campaign/">Detecting and mitigating a multi-stage AiTM phishing and BEC campaign (Microsoft Security Blog, 2023-06-08)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/graph/api/user-revokesigninsessions?view=graph-rest-1.0">user: revokeSignInSessions (Microsoft Graph)</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

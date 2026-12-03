@@ -1,0 +1,1510 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="개인 IT 업무 자료 정리">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../sophos-connect/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>5G Backup WAN - Jun's IT Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5g-backup-wan" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-header__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jun's IT Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5G Backup WAN
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Jun&#39;s IT Notes" class="md-nav__button md-logo" aria-label="Jun's IT Notes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Jun's IT Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../MS365/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS365
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS365
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/entra-id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/conditional-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditional access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MS365/outlook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outlook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Session-Revoke-Plan/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Session Revoke Plan
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Session Revoke Plan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Session-Revoke-Plan/EntraID/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entra ID
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Session-Revoke-Plan/n8n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    n8n
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sophos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G Backup WAN
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5G Backup WAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sizing-and-line-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sizing and Line Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-5g-gateway-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 5G Gateway Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sophos-firewall-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sophos Firewall Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sophos Firewall Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-port4-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Port4 interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-device-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Device access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-wan-link-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 WAN link manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-troubleshooting-the-backup-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Troubleshooting the Backup Link
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Troubleshooting the Backup Link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-symptom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Symptom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-what-was-ruled-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 What was ruled out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-root-cause-duplicate-ip-used-as-the-arp-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Root cause: duplicate IP used as the ARP source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-lesson-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Lesson applied
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failover-and-failback-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Failover and Failback Test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sophos-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sophos Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-sizing-and-line-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Sizing and Line Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-5g-gateway-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 5G Gateway Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sophos-firewall-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sophos Firewall Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sophos Firewall Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-port4-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Port4 interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-device-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Device access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-wan-link-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 WAN link manager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-troubleshooting-the-backup-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Troubleshooting the Backup Link
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Troubleshooting the Backup Link">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-symptom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Symptom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-what-was-ruled-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 What was ruled out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-root-cause-duplicate-ip-used-as-the-arp-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Root cause: duplicate IP used as the ARP source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Fix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-lesson-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Lesson applied
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failover-and-failback-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Failover and Failback Test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5g-backup-wan">5G Backup WAN<a class="headerlink" href="#5g-backup-wan" title="Permanent link">&para;</a></h1>
+<p>This page describes how the <strong>5G backup WAN</strong> was added to the main office Sophos Firewall HA cluster, how the backup link was brought up after it refused to pass traffic, and how failover was tested.</p>
+<p>Menu paths follow the Sophos Firewall web admin console (SFOS 21.5) and the Inseego FX4100 web UI.</p>
+<hr />
+<h2 id="1-design">1. Design<a class="headerlink" href="#1-design" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backup medium</td>
+<td>5G cellular</td>
+<td>Shares no cable, conduit or ISP core with the primary fiber line</td>
+</tr>
+<tr>
+<td>Carrier</td>
+<td>A different carrier from the primary ISP, chosen on 5G coverage at the site</td>
+<td>An outage at one provider does not affect the other</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Business plan with a <strong>static public IPv4</strong></td>
+<td>A fixed IP keeps inbound services and IP allow lists predictable during failover</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Inseego FX4100 in <strong>IP Passthrough (IPPT)</strong> mode</td>
+<td>The firewall gets the public IP directly, so NAT and firewall rules stay on the Sophos, with no double NAT</td>
+</tr>
+<tr>
+<td>Firewall role</td>
+<td>Primary gateway = Active, 5G gateway = Backup</td>
+<td>Cellular is used only during an outage, which keeps data use low</td>
+</tr>
+<tr>
+<td>HA</td>
+<td>The 5G gateway connects to Port4 of <strong>both</strong> HA nodes through an unmanaged switch</td>
+<td>The backup WAN works whichever node is active</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-sizing-and-line-selection">2. Sizing and Line Selection<a class="headerlink" href="#2-sizing-and-line-selection" title="Permanent link">&para;</a></h2>
+<p>The backup line was sized from real usage instead of the primary line's contract speed.</p>
+<ol>
+<li>Pulled one month of WAN traffic history from the firewall's reports</li>
+<li>Result: <strong>about 12 Mbps on average and about 45 Mbps at peak</strong></li>
+<li>Sized the backup for the users who work on site</li>
+<li>Requirements sent to the carrier:<ul>
+<li>Static public IPv4</li>
+<li>IP Passthrough / bridge mode support on the gateway</li>
+<li>A plan meant for backup use</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="3-5g-gateway-configuration">3. 5G Gateway Configuration<a class="headerlink" href="#3-5g-gateway-configuration" title="Permanent link">&para;</a></h2>
+<p>Settings on the Inseego FX4100.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APN</td>
+<td>The carrier's static IP APN</td>
+</tr>
+<tr>
+<td>IP Passthrough (LAN settings)</td>
+<td><strong>Enabled</strong>, interface = the Ethernet port cabled to the firewall</td>
+</tr>
+<tr>
+<td>Passthrough MAC</td>
+<td>Set manually to the <strong>HA virtual MAC of Port4</strong> instead of "select automatically"</td>
+</tr>
+<tr>
+<td>LAN IP of the gateway</td>
+<td>A private subnet <strong>used nowhere else on the network</strong> (see section 5)</td>
+</tr>
+<tr>
+<td>WAN ping</td>
+<td>Enabled</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes</strong></p>
+<ul>
+<li>IP Passthrough hands the cellular public IP to the first device found on the selected interface, and turns off the gateway's own Wi-Fi and routing features. The FX4100 user guide also states that IPPT cannot be set while an Ethernet WAN is active.</li>
+<li>On the FX4100, the port labelled <strong>LAN</strong> on the case is shown as a different "Ethernet" number in the web UI than the port labelled WAN. The cable to the firewall goes into the port that the IPPT setting points to.</li>
+<li>With HA, the active node answers with a <strong>virtual MAC</strong>, not the physical MAC of its own port. Pinning the passthrough MAC to the virtual MAC keeps the gateway pointed at whichever node is active after an HA switchover. The physical and virtual MACs can be compared on the node's advanced shell (for example with <code>ethtool -P Port4</code> for the physical one).</li>
+<li>The public IP, subnet mask and gateway were taken from the gateway's own <strong>Internet Status</strong> page. The generic subnet and gateway first given by the carrier did not match the line and were not used.</li>
+</ul>
+<hr />
+<h2 id="4-sophos-firewall-configuration">4. Sophos Firewall Configuration<a class="headerlink" href="#4-sophos-firewall-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="41-port4-interface">4.1 Port4 interface<a class="headerlink" href="#41-port4-interface" title="Permanent link">&para;</a></h3>
+<p><strong>Network &gt; Interfaces &gt; Port4</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network zone</td>
+<td>WAN</td>
+</tr>
+<tr>
+<td>IPv4 configuration</td>
+<td><strong>Static</strong></td>
+</tr>
+<tr>
+<td>IPv4 / netmask</td>
+<td>The static public IP and mask from the gateway's Internet Status page</td>
+</tr>
+<tr>
+<td>Gateway name</td>
+<td>A name for the 5G gateway</td>
+</tr>
+<tr>
+<td>Gateway IP</td>
+<td>The gateway IP from the same page</td>
+</tr>
+</tbody>
+</table>
+<p>DHCP on Port4 was tried first and conflicted with how the gateway hands over the address in IPPT mode. A static configuration is stable.</p>
+<h3 id="42-device-access">4.2 Device access<a class="headerlink" href="#42-device-access" title="Permanent link">&para;</a></h3>
+<p><strong>Administration &gt; Device access</strong>: <strong>Ping/Ping6</strong> enabled for the WAN zone, so that gateway health probes and manual tests can complete over the WAN links.</p>
+<h3 id="43-wan-link-manager">4.3 WAN link manager<a class="headerlink" href="#43-wan-link-manager" title="Permanent link">&para;</a></h3>
+<p><strong>Network &gt; WAN link manager</strong></p>
+<table>
+<thead>
+<tr>
+<th>Gateway</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary ISP (Port2)</td>
+<td><strong>Active</strong></td>
+<td>Carries all traffic in normal operation</td>
+</tr>
+<tr>
+<td>5G gateway (Port4)</td>
+<td><strong>Backup</strong></td>
+<td>Takes over only when the active gateway fails</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Failover rule for each gateway</strong></p>
+<ul>
+<li>Probe: <strong>PING to <code>8.8.8.8</code> OR <code>1.1.1.1</code></strong></li>
+<li>The default probe is a ping to the gateway IP. The carrier's gateway address does not answer ICMP, which made the gateway look down even when the line was fine. Probing two public DNS resolvers through each link checks what actually matters, which is reaching the internet, and the OR condition keeps one resolver's hiccup from causing a false failover.</li>
+</ul>
+<p><strong>Failover and failback behavior</strong></p>
+<ul>
+<li>When the probes through the primary gateway fail, the backup gateway is activated and traffic moves to Port4.</li>
+<li>When the primary gateway passes its probes again, traffic moves back automatically.</li>
+</ul>
+<h3 id="44-firmware">4.4 Firmware<a class="headerlink" href="#44-firmware" title="Permanent link">&para;</a></h3>
+<p>Both HA nodes were upgraded to <strong>SFOS 21.5 MR-2</strong> as part of this work, so the cluster runs a current maintenance release.</p>
+<hr />
+<h2 id="5-troubleshooting-the-backup-link">5. Troubleshooting the Backup Link<a class="headerlink" href="#5-troubleshooting-the-backup-link" title="Permanent link">&para;</a></h2>
+<h3 id="51-symptom">5.1 Symptom<a class="headerlink" href="#51-symptom" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Port4 had link, and the 5G gateway showed a good 5G connection with IPPT on and strong signal.</li>
+<li>In WAN link manager, the 5G gateway stayed <strong>red</strong>. No reply traffic ever came back through Port4.</li>
+</ul>
+<h3 id="52-what-was-ruled-out">5.2 What was ruled out<a class="headerlink" href="#52-what-was-ruled-out" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware upgrade on both HA nodes</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Cabling: direct to Node 1, direct to Node 2, through the switch</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Passthrough MAC: physical MAC vs. HA virtual MAC</td>
+<td>Kept the virtual MAC (correct for HA), no change on its own</td>
+</tr>
+<tr>
+<td>Health check target: gateway IP vs. public resolvers</td>
+<td>Kept public resolvers (section 4.3), no change on its own</td>
+</tr>
+<tr>
+<td>Same gateway model and same carrier plan at another site with a different firewall</td>
+<td><strong>Worked</strong>, which ruled out the carrier, the plan and the gateway hardware</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A testing trap that was caught along the way:</strong> a ping to <code>8.8.8.8</code> from the firewall looked successful, but it had left through the <strong>primary</strong> line. Every backup link test was done again with the source interface forced to <strong>Port4</strong> (ping with Port4 selected as the source interface).</p>
+<h3 id="53-root-cause-duplicate-ip-used-as-the-arp-source">5.3 Root cause: duplicate IP used as the ARP source<a class="headerlink" href="#53-root-cause-duplicate-ip-used-as-the-arp-source" title="Permanent link">&para;</a></h3>
+<p>A packet capture on Port4 showed the answer:</p>
+<div class="highlight"><pre><span></span><code>ARP, Request who-has &lt;Port4 public IP&gt; tell &lt;LAN IP shared with Port1&gt;   → no reply
+</code></pre></div>
+<ul>
+<li>In IPPT mode the 5G gateway still needs the firewall's MAC, so it sends ARP requests for the public IP, <strong>using its own LAN IP as the sender address</strong>.</li>
+<li>The gateway's factory LAN IP was the <strong>same address as the firewall's Port1 (LAN) IP</strong>.</li>
+<li>The firewall saw an ARP packet arrive on a WAN port claiming to come from its own LAN address. It treated the packet as an IP conflict / spoof and <strong>dropped it without replying</strong>. Turning off IP spoof prevention did not change this.</li>
+<li>With no ARP reply, the gateway never learned where to send return traffic, so nothing came back on Port4.</li>
+</ul>
+<h3 id="54-fix">5.4 Fix<a class="headerlink" href="#54-fix" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Tried to set the gateway's LAN IP inside the cellular subnet. The firmware rejected it as invalid, since that range is reserved for passthrough.</li>
+<li>Changed the gateway's LAN IP to a <strong>private subnet that is not used anywhere else</strong> on the network.</li>
+<li>A new capture right after the change:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>ARP, Request who-has &lt;Port4 public IP&gt; tell &lt;new unused LAN IP&gt;
+ARP, Reply &lt;Port4 public IP&gt; is-at &lt;Port4 HA virtual MAC&gt;
+ICMP echo request / echo reply through Port4
+</code></pre></div>
+<p>The firewall answered ARP, ICMP round trips worked, and the 5G gateway turned <strong>green</strong> in WAN link manager.</p>
+<h3 id="55-lesson-applied">5.5 Lesson applied<a class="headerlink" href="#55-lesson-applied" title="Permanent link">&para;</a></h3>
+<p>Before connecting any cellular or ISP gateway in passthrough or bridge mode, <strong>change its default LAN IP to a subnet that does not overlap the firewall's networks</strong>. Many gateways and firewalls ship with the same common default LAN address, so this conflict is easy to hit and hard to see, because the link itself looks healthy.</p>
+<hr />
+<h2 id="6-failover-and-failback-test">6. Failover and Failback Test<a class="headerlink" href="#6-failover-and-failback-test" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ping <code>8.8.8.8</code> with interface = Port4, on the directly connected node</td>
+<td>Replies</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Check WAN link manager</td>
+<td>Both gateways green</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Move to the production cabling (gateway → switch → Port4 on both nodes) and repeat steps 1–2</td>
+<td>Same</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Unplug the primary ISP line</strong></td>
+<td>Backup gateway activates, office internet keeps working</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reconnect the primary ISP line</td>
+<td>Traffic returns to the primary gateway automatically</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After the test</strong></p>
+<ul>
+<li>A ping to the carrier's gateway IP still does not answer, while a ping to <code>8.8.8.8</code> on Port4 does. This is normal behavior for that gateway and is the reason the health checks target public resolvers.</li>
+<li>The configuration, topology and test steps were written into an internal SOP, so the test can be repeated after firmware upgrades or hardware changes.</li>
+</ul>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://inseego.com/resources/product-documentation/wavemaker-fx4100/user-guide/configuration/managing-your-network/lan-tab/ip-passthrough/">IP Passthrough (Inseego FX4100 User Guide)</a></li>
+<li><a href="https://docs.sophos.com/nsg/sophos-firewall/21.5/api/CONFIGURE/Network/Gateway/operations/updategateway.html">Operation: Update Gateway (Sophos Firewall 21.5 API documentation)</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
